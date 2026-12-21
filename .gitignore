@@ -1,0 +1,9 @@
+/.tools/
+/spec/
+**/vendor/
+**/node_modules/
+**/dist/
+**/.env
+/backend/storage/
+/backend/bootstrap/cache/
+*.log
