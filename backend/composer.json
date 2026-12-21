@@ -9,6 +9,6 @@
   "scripts": {
     "post-autoload-dump": "@php -r \"is_dir('bootstrap/cache') || mkdir('bootstrap/cache', 0777, true);\"",
     "test": "@php tests/Integration.php",
-    "start": "@php -S 127.0.0.1:8000 public/index.php"
+    "start": ["Composer\\Config::disableProcessTimeout", "@php -S 127.0.0.1:8000 public/index.php"]
   }
 }
