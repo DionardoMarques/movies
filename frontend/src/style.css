@@ -1,0 +1,54 @@
+* { box-sizing: border-box }
+body { margin: 0; font: 15px/1.45 "Segoe UI", sans-serif; color: #282434; background: #f6f6fa }
+header { display: flex; align-items: center; gap: 12px; padding: 16px 26px; background: #251e32; color: white; font-size: 22px; font-weight: 700 }
+header svg { color: #ff7297 }
+header span { font-size: 14px; font-weight: 400; color: #e3dce9; border-left: 1px solid #675e73; padding-left: 16px; margin-left: 5px }
+.layout { display: grid; grid-template-columns: 190px minmax(0,1fr); min-height: calc(100vh - 64px) }
+.layout > nav { padding: 30px 14px; background: white; border-right: 1px solid #e3e1e9 }
+a { display: block; text-decoration: none; padding: 12px 18px; color: #534e60; font-weight: 600; border-radius: 7px; margin-bottom: 5px }
+a:hover, a[aria-current] { background: #ffecf1; color: #a40e43 }
+main { padding: 26px clamp(18px, 3vw, 48px); max-width: 1500px; width: 100%; margin: auto; align-self: start; margin-block: 0 }
+h1 { font-size: 28px; margin: 0 0 22px; letter-spacing: -.7px }
+.grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px }
+section { background: white; padding: 22px; border: 1px solid #e4e1ea; border-radius: 10px; box-shadow: 0 2px 5px #28243406 }
+h2 { margin: 0 0 18px; font-size: 18px }
+h3, label { font-size: 14px; margin: 18px 0 8px; color: #534e60; font-weight: 600 }
+.scroll { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eceaf0 }
+th { background: #f2f1f6; color: #544d63; font-size: 13px }
+tr:nth-child(even) { background: #faf9fc }
+strong { color: #ab1446 }
+.empty { text-align: center; color: #686173; padding: 32px 8px }
+form, .filters, footer, footer nav { display: flex; align-items: center; gap: 9px }
+form, .filters { margin-bottom: 20px }
+.filters, footer { flex-wrap: wrap; gap: 14px }
+.filters { align-items: end }
+label { margin: 0; display: grid; gap: 6px }
+form input { flex: 1; min-width: 0 }
+input, select, button { font: inherit; height: 40px; border-radius: 6px; border: 1px solid #cbc7d3; padding: 0 12px; color: inherit; background: white }
+button { font-weight: 600; cursor: pointer }
+form button, button[aria-current], button:enabled:hover { color: white; background: #ab1446; border-color: #ab1446 }
+button:disabled { opacity: .48; cursor: default }
+footer { justify-content: space-between; color: #625b70; margin-top: 18px; font-size: 14px }
+footer nav { gap: 4px }
+footer button { min-width: 32px; height: 34px; padding: 0 6px }
+@media (max-width: 1120px) {
+  .layout { display: block }
+  .layout > nav { display: flex; padding: 8px 16px; gap: 8px }
+  a { margin: 0; padding: 8px 14px }
+  section { padding: 16px }
+  th, td { padding: 9px 6px }
+}
+@media (max-width: 880px) {
+  .grid { grid-template-columns: minmax(0,1fr) }
+}
+@media (max-width: 540px) {
+  header { padding: 14px; font-size: 18px; gap: 6px }
+  header span { font-size: 12px; padding-left: 8px }
+  main { padding: 16px 8px }
+  section { padding: 10px }
+  footer nav { gap: 2px }
+  footer button { min-width: 27px }
+  table { font-size: 13px }
+}
