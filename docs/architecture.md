@@ -4,7 +4,7 @@
 
 The PHP service answers one question about a local dataset. The client brief separately specifies Outsera's hosted API for the dashboard and paginated movie list. Those sources can contain different releases of the data. Replacing the local CSV only changes the PHP result.
 
-The planned UI uses React, TypeScript and Vite. Two interactive views share a navigation menu and fetch JSON in the browser. Server rendering would introduce another runtime without helping either view. The hosted API returns an array for winners by year, including years with multiple winners.
+The UI uses React, TypeScript and Vite. Two interactive views share a navigation menu and fetch JSON in the browser. Server rendering would introduce another runtime without helping either view. The hosted API returns an array for winners by year, including years with multiple winners.
 
 ## Request lifecycle
 
@@ -25,3 +25,11 @@ Two different winning films credited to one producer in the same year count as t
 The PHP development server boots Laravel for every request. With in-memory SQLite this rebuilds the database each time and picks up file changes immediately. The approach fits the small CSV and needs no external services. A long-running worker would import once per worker and require a restart to pick up changes.
 
 A single concrete repository keeps SQL out of the controller. A second persistence implementation would justify introducing a repository interface. The integration tests exercise the real SQLite query and CSV reader together without mocks.
+
+## Client behavior
+
+Hash links support browser navigation and direct links to each view without server rewrite rules. Each dashboard panel manages its own request, so a failed studio query leaves the other panels usable. Query cancels pending fetches on navigation and filter changes. A failed request offers a retry, while an empty response keeps the table headers visible.
+
+The list maps page 1 to API page 0. Changing either filter resets the page so a narrower query cannot strand the user beyond the last page. The winner select distinguishes an omitted filter from the literal value false. A partial year waits for the fourth digit before requesting data.
+
+Vitest and React Testing Library exercise both views with controlled fetch responses, including failures, ties, and an out-of-order studio ranking. The live service is only needed for manual browser checks.

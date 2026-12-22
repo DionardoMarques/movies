@@ -2,7 +2,24 @@
 
 Explore Golden Raspberry Award nominees and winners in the Worst Picture category.
 
-The Laravel API calculates the shortest and longest gaps between consecutive wins for each producer and returns all producers tied at either extreme. The React client is planned separately and currently has its dependency setup only.
+The Laravel API calculates the shortest and longest gaps between consecutive wins for each producer and returns all producers tied at either extreme. The React dashboard and movie list use the hosted Outsera API independently of the local Laravel service.
+
+## Run the frontend
+
+Use Node.js 24 and npm. From the repository root, run the following commands.
+
+```sh
+cd frontend
+npm ci
+npm test
+npm run build
+npm run dev
+```
+
+Open the local URL printed by Vite, usually [localhost:5173](http://localhost:5173). The browser needs internet access to load [Outsera movie data](https://challenge.outsera.tech/api/movies?page=0&size=15). Tests use mocked responses and work offline once dependencies are installed.
+
+- **Dashboard** shows years with multiple winners, the top three studios, and both producer interval extremes. Search for 1990 to see a year with two winners.
+- **Movie list** shows 15 films per page. Filter by year and winner together, or clear both to return to the full list.
 
 ## Run the API
 
