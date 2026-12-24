@@ -66,6 +66,17 @@ try {
     $sameYear = [interval('Sam', 2012, 2012)];
     verify('two winning films in one year', $sameYear, $sameYear);
 
+    file_put_contents($file, "\xEF\xBB\xBF".$header.<<<'CSV'
+        2010;Final;Studio;Alice;yes
+        2001;Middle;Studio;Bob, Cara, and Alice;yes
+        2000;First;Studio;Alice;yes
+        2011;Encore;Studio;Alice;yes
+        CSV);
+    verify('BOM, Oxford comma and repeated shortest interval for one producer',
+        [interval('Alice', 2000, 2001), interval('Alice', 2010, 2011)],
+        [interval('Alice', 2001, 2010)]
+    );
+
     file_put_contents($file, $header);
     verify('empty dataset', [], []);
 } finally {
