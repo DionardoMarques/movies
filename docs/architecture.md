@@ -28,7 +28,7 @@ A single concrete repository keeps SQL out of the controller. A second persisten
 
 ## Client behavior
 
-Hash links support browser navigation and direct links to each view without server rewrite rules. Each dashboard panel manages its own request, so a failed studio query leaves the other panels usable. Query cancels pending fetches on navigation and filter changes. A failed request offers a retry, while an empty response keeps the table headers visible.
+Hash links support browser navigation and direct links to each view without server rewrite rules. Each dashboard panel manages its own request, so a failed studio query leaves the other panels usable. Query cancels pending fetches on navigation and filter changes. A failed request or a 15-second timeout offers a retry, while an empty response keeps the table headers visible.
 
 The list maps page 1 to API page 0. Changing either filter resets the page so a narrower query cannot strand the user beyond the last page. The winner select distinguishes an omitted filter from the literal value false. A partial year waits for the fourth digit before requesting data.
 

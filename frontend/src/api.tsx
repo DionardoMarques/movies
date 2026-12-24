@@ -19,20 +19,30 @@ export function Query<T>({ path, children }: Props<T>) {
   useEffect(() => {
     const controller = new AbortController()
     const { signal } = controller
+    const timeout = window.setTimeout(() => {
+      controller.abort()
+      setResult({ path, failed: true })
+    }, 15000)
 
     async function load() {
       try {
         const response = await fetch(base + path, { signal })
         if (!response.ok) throw new Error(response.statusText)
         const data: T = await response.json()
+        if (data == null) throw new Error('Missing response body')
         if (!signal.aborted) setResult({ path, data })
       } catch {
         if (!signal.aborted) setResult({ path, failed: true })
+      } finally {
+        window.clearTimeout(timeout)
       }
     }
 
     load()
-    return () => controller.abort()
+    return () => {
+      window.clearTimeout(timeout)
+      controller.abort()
+    }
   }, [path, attempt])
 
   if (result?.path === path && result.failed) {

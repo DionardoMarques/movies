@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { App } from './App'
 import { Movies } from './Movies'
 import { Dashboard } from './Dashboard'
@@ -31,6 +31,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup()
+  vi.useRealTimers()
   get.mockReset()
   vi.unstubAllGlobals()
   history.replaceState(null, '', '/')
@@ -114,4 +115,23 @@ it('aborts stale requests and retries HTTP failures', async () => {
   await screen.findByRole('alert')
   click('Retry')
   await screen.findByText('First')
+})
+
+it('stops stalled requests and offers a retry', () => {
+  vi.useFakeTimers()
+  get.mockReturnValueOnce(new Promise(() => {}))
+  render(<Movies />)
+  act(() => { vi.advanceTimersByTime(15000) })
+  expect(get.mock.calls[0][1].signal.aborted).toBe(true)
+  expect(screen.getByRole('alert').textContent).toContain('Retry')
+})
+
+it('keeps the other dashboard panels usable when one request fails', async () => {
+  get.mockRejectedValueOnce(new Error('Offline'))
+  render(<Dashboard />)
+  await screen.findByRole('alert')
+  expect(screen.getByText('Top')).toBeTruthy()
+  click('Retry')
+  await screen.findByText('1986')
+  expect(get).toHaveBeenCalledTimes(4)
 })
