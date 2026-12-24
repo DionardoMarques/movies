@@ -23,7 +23,7 @@ Open the local URL printed by Vite, usually [localhost:5173](http://localhost:51
 
 ## Run the API
 
-Use PHP 8.6 with PDO SQLite, mbstring, OpenSSL and Composer 2. The project was tested with PHP 8.6.1 and Laravel 13.48. No database server, migrations, application key or environment file is required.
+Use PHP 8.4.1 or newer in the 8.x series with PDO SQLite, mbstring, OpenSSL and Composer 2. The project was tested with PHP 8.6.1 and Laravel 13.48. No database server, migrations, application key or environment file is required.
 
 ```sh
 cd backend
